@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CardioRAG</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <h1>CardioRAG</h1>
+            <p>Case-comparison assistant for licensed clinicians</p>
+          </div>
+          <div class="status" id="status">API not checked</div>
+        </header>
+
+        <section class="query-panel">
+          <label for="caseSummary">Current case summary</label>
+          <textarea id="caseSummary" spellcheck="true">62-year-old male with diabetes and hypertension presents with 90 minutes of pressure-like chest pain, diaphoresis, inferior ST elevation on ECG, and elevated initial troponin. Blood pressure is 146/88 and oxygen saturation is 97 percent.</textarea>
+          <div class="controls">
+            <button id="voiceButton" type="button" title="Voice input">🎙</button>
+            <button id="speakButton" type="button" title="Read answer aloud">🔊</button>
+            <label class="small-field">
+              Matches
+              <input id="topK" type="number" min="1" max="8" value="4" />
+            </label>
+            <button id="askButton" type="button">Ask</button>
+          </div>
+        </section>
+
+        <section class="answer-grid">
+          <article class="answer">
+            <h2>Assistant Note</h2>
+            <pre id="answer">Run a query to retrieve similar cases.</pre>
+          </article>
+          <aside class="cases">
+            <h2>Retrieved Cases</h2>
+            <div id="cases"></div>
+          </aside>
+        </section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
